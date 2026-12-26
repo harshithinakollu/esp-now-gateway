@@ -1,0 +1,10 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmp Gateway/Packet.h DemoNode/Packet.h && g++ -std=c++11 tests/packet.cpp -o /tmp/test && /tmp/test
