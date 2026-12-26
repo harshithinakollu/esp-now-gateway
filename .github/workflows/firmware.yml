@@ -1,0 +1,18 @@
+name: Arduino build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Compile both sketches with dummy settings
+        run: |
+          url=https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index --additional-urls "$url"
+          arduino-cli core install esp32:esp32@3.0.7 --additional-urls "$url"
+          cp Gateway/secrets.example.h Gateway/secrets.h
+          arduino-cli compile --fqbn esp32:esp32:esp32 Gateway
+          arduino-cli compile --fqbn esp32:esp32:esp32 DemoNode
